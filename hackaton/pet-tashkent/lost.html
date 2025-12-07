@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET TASHKENT - Lost & Found</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">PET <span>TASHKENT</span></div>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="buy.html" data-i18n="buy">Buy/Sell</a>
+            <a href="rent.html" data-i18n="rent">Rent</a>
+            <a href="sitters.html" data-i18n="sitters">Sitters</a>
+            <a href="analytics.html" data-i18n="analytics">Analytics</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+        <div class="controls">
+            <select id="lang-select" class="lang-select">
+                <option value="en">🇬🇧 EN</option>
+                <option value="ru">🇷🇺 RU</option>
+                <option value="uz">🇺🇿 UZ</option>
+            </select>
+            <button id="theme-toggle" class="icon-btn">🌗</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <h1 style="text-align: center; margin-bottom: 30px;" data-i18n="lost_title">Lost & Found</h1>
+
+        <div style="text-align: center; margin-bottom: 40px; padding: 20px;">
+            <div
+                style="border: 2px dashed var(--border-color); padding: 40px; border-radius: 10px; max-width: 600px; margin: 0 auto;">
+                <h3>Report a Lost Pet</h3>
+                <p>Upload a photo and details</p>
+                <button class="glow-btn" style="margin-top: 15px;">Upload</button>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 20px;">Recently Found</h2>
+        <div class="grid">
+            <div class="card">
+                <div style="height: 150px; background: #ddd; border-radius: 10px; margin-bottom: 15px;"></div>
+                <h3>Found Cat (White)</h3>
+                <p>Location: Old City</p>
+                <p style="color: yellow;">Status: In Shelter</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 10px;">Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lang.js"></script>
+</body>
+
+</html>

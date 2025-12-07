@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET TASHKENT</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        section {
+            padding: 80px 5%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        .hero {
+            background-attachment: fixed;
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 20px;
+            background: var(--card-bg);
+            /* Use theme card bg */
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">PET <span>TASHKENT</span></div>
+        <div class="nav-links">
+            <a href="#" onclick="window.scrollTo(0,0)" data-i18n="home">Home</a>
+            <a href="#buy" data-i18n="buy">Buy/Sell</a>
+            <a href="#rent" data-i18n="rent">Rent</a>
+            <a href="#sitters" data-i18n="sitters">Sitters</a>
+            <a href="#lost" data-i18n="lost_title">Lost & Found</a>
+            <a href="#analytics" data-i18n="analytics">Analytics</a>
+            <a href="#contact" data-i18n="contact">Contact</a>
+        </div>
+        <div class="controls">
+            <select id="lang-select" class="lang-select">
+                <option value="en">🇬🇧 EN</option>
+                <option value="ru">🇷🇺 RU</option>
+                <option value="uz">🇺🇿 UZ</option>
+            </select>
+            <button id="theme-toggle" class="icon-btn">🌗</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 data-i18n="hero_title">Eco-friendly pet platform of Tashkent</h1>
+            <p data-i18n="hero_desc"
+                style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 40px auto; line-height: 1.6;">
+                PET TASHKENT — an eco-friendly digital platform where you can buy pets, rent pets, find pet sitters, or
+                explore services across Tashkent.
+            </p>
+
+            <div class="cta-buttons" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="#buy" class="glow-btn" data-i18n="btn_buy">Buy a Pet</a>
+                <a href="#rent" class="glow-btn" data-i18n="btn_rent">Rent a Pet</a>
+                <a href="#sitters" class="glow-btn" data-i18n="btn_sitter">Find a Pet Sitter</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why">
+        <h2 data-i18n="why_title" style="text-align: center; margin-bottom: 40px; font-size: 2.5rem;">Why Choose Us?
+        </h2>
+        <div class="features">
+            <div class="feature-box">
+                <div class="feature-icon">🌱</div>
+                <h3 data-i18n="why_1">Eco-Friendly</h3>
+                <p data-i18n="why_desc_1">We prioritize sustainable practices.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🛡️</div>
+                <h3 data-i18n="why_2">Verified Users</h3>
+                <p data-i18n="why_desc_2">Safe interactions for everyone.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🌍</div>
+                <h3 data-i18n="why_3">Wide Network</h3>
+                <p data-i18n="why_desc_3">Covering all districts of Tashkent.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEGINNER GUIDE SECTION -->
+    <section>
+        <h2 data-i18n="guide_title" style="font-size: 2.5rem; text-align: center; margin-bottom: 40px;">Get Started
+            Guide</h2>
+        <div class="guide-steps">
+            <div class="step">
+                <div class="step-icon">🔍</div>
+                <h3 data-i18n="step1">Choose what you need</h3>
+            </div>
+            <div class="step" style="font-size: 2rem;">➜</div>
+            <div class="step">
+                <div class="step-icon">📋</div>
+                <h3 data-i18n="step2">Browse pets or services</h3>
+            </div>
+            <div class="step" style="font-size: 2rem;">➜</div>
+            <div class="step">
+                <div class="step-icon">📞</div>
+                <h3 data-i18n="step3">Contact or book</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUY / SELL SECTION -->
+    <section id="buy">
+        <h2 style="text-align: center; margin-bottom: 30px;" data-i18n="buy_title">Buy or Sell a Pet</h2>
+
+        <div class="filters"
+            style="text-align: center; margin-bottom: 40px; display: flex; justify-content: center; gap: 10px;">
+            <select class="lang-select" style="min-width: 150px;">
+                <option data-i18n="filter_breed">Breed</option>
+                <option>Dog</option>
+                <option>Cat</option>
+            </select>
+            <select class="lang-select" style="min-width: 150px;">
+                <option data-i18n="filter_price">Price</option>
+                <option>Low to High</option>
+                <option>High to Low</option>
+            </select>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐶</div>
+                <h3>Alabai Puppy</h3>
+                <p>Age: 3 months</p>
+                <p>Price: $300</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐱</div>
+                <h3>Scottish Fold</h3>
+                <p>Age: 1 year</p>
+                <p>Price: $150</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐦</div>
+                <h3>Budgie</h3>
+                <p>Age: 6 months</p>
+                <p>Price: $20</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐕</div>
+                <h3>German Shepherd</h3>
+                <p>Age: 2 years</p>
+                <p>Price: $250</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐈</div>
+                <h3>Maine Coon</h3>
+                <p>Age: 2 years</p>
+                <p>Price: $400</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🦎</div>
+                <h3>Gecko</h3>
+                <p>Age: 1 year</p>
+                <p>Price: $50</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RENT SECTION -->
+    <section id="rent">
+        <h2 style="text-align: center; margin-bottom: 30px;" data-i18n="rent_title">Rent a Pet</h2>
+        <div class="grid">
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐕</div>
+                <h3>Golden Retriever</h3>
+                <p>Ideal for: Park walks, Photoshoots</p>
+                <p>Price: $15 / hour</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Rent Now</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐇</div>
+                <h3>Rabbit</h3>
+                <p>Ideal for: Kids parties</p>
+                <p>Price: $30 / day</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Rent Now</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐱</div>
+                <h3>Therapy Cat</h3>
+                <p>Calm companion</p>
+                <p>Price: $20 / day</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Rent Now</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 3rem;">
+                    🐢</div>
+                <h3>Turtle</h3>
+                <p>Educational (Schools)</p>
+                <p>Price: $10 / day</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Rent Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SITTERS SECTION -->
+    <section id="sitters">
+        <h2 style="text-align: center; margin-bottom: 30px;" data-i18n="sitter_title">Find a Pet Sitter</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Aziza K.</h3>
+                <p>Experience: 5 years</p>
+                <p>⭐⭐⭐⭐⭐ (24 reviews)</p>
+                <p>Location: Chilanzar</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Book</button>
+            </div>
+            <div class="card">
+                <h3>Bekzod A.</h3>
+                <p>Experience: 2 years</p>
+                <p>⭐⭐⭐⭐ (10 reviews)</p>
+                <p>Location: Yunusabad</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Book</button>
+            </div>
+            <div class="card">
+                <h3>Maria S.</h3>
+                <p>Experience: 8 years</p>
+                <p>⭐⭐⭐⭐⭐ (50 reviews)</p>
+                <p>Location: Mirzo Ulugbek</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Book</button>
+            </div>
+            <div class="card">
+                <h3>Timur L.</h3>
+                <p>Experience: 1 year</p>
+                <p>⭐⭐⭐ (5 reviews)</p>
+                <p>Location: Sergeli</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Book</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOST & FOUND SECTION -->
+    <section id="lost">
+        <h2 style="text-align: center; margin-bottom: 30px;" data-i18n="lost_title">Lost & Found</h2>
+        <div style="text-align: center; margin-bottom: 40px;">
+            <button class="glow-btn" style="background: var(--text-color); color: var(--bg-color);">Report Lost
+                Pet</button>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div
+                    style="height: 150px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                    🐈</div>
+                <h3>Found Cat (White)</h3>
+                <p>Location: Old City</p>
+                <p style="color: yellow;">Status: In Shelter</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 10px;">Contact</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 150px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                    🐕</div>
+                <h3>Lost Dog (Brown)</h3>
+                <p>Location: Center</p>
+                <p style="color: red;">Status: LOST</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 10px;">Seen It?</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section id="testimonials">
+        <h2 data-i18n="testi_title" style="text-align: center; margin-bottom: 40px;">Happy Clients</h2>
+        <div style="max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="testimonial">
+                <p>⭐⭐⭐⭐⭐</p>
+                <p data-i18n="testi_1">"Found my best friend here!"</p>
+                <p style="margin-top: 10px; font-weight: bold;">- Dilshod</p>
+            </div>
+            <div class="testimonial">
+                <p>⭐⭐⭐⭐⭐</p>
+                <p data-i18n="testi_3">"Professional sitters saved my vacation."</p>
+                <p style="margin-top: 10px; font-weight: bold;">- Elena</p>
+            </div>
+            <div class="testimonial">
+                <p>⭐⭐⭐⭐⭐</p>
+                <p data-i18n="testi_2">"Great service for renting pets."</p>
+                <p style="margin-top: 10px; font-weight: bold;">- Kamila</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANALYTICS SECTION -->
+    <section id="analytics">
+        <h2 style="text-align: center; margin-bottom: 50px;" data-i18n="analytics_title">Platform Analytics</h2>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 50px;">
+            <div class="chart-container" style="width: 100%; max-width: 500px;">
+                <h3 style="text-align: center; margin-bottom: 20px;">Popular Pets in Tashkent</h3>
+                <canvas id="chartPopular"></canvas>
+            </div>
+            <div class="chart-container" style="width: 100%; max-width: 500px;">
+                <h3 style="text-align: center; margin-bottom: 20px;">Most Profitable Category</h3>
+                <canvas id="chartProfit"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 style="text-align: center; margin-bottom: 30px;" data-i18n="contact_title">Contact Us</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <form
+                style="display: flex; flex-direction: column; gap: 20px; text-align: left; background: var(--card-bg); padding: 40px; border-radius: 20px; box-shadow: var(--shadow);">
+                <label>Name</label>
+                <input type="text"
+                    style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; background: rgba(255,255,255,0.9);">
+                <label>Email</label>
+                <input type="email"
+                    style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; background: rgba(255,255,255,0.9);">
+                <label>Message</label>
+                <textarea rows="5"
+                    style="padding: 10px; border-radius: 5px; border: 1px solid #ccc; background: rgba(255,255,255,0.9);"></textarea>
+                <button type="button" class="glow-btn">Send Message</button>
+            </form>
+            <div style="margin-top: 50px; text-align: center;">
+                <div
+                    style="height: 300px; background: #333; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: white;">
+                    Map of Tashkent (Placeholder)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 60px 5%; background: rgba(0,0,0,0.2); margin-top: 50px;">
+        <div
+            style="display: flex; flex-wrap: wrap; justify-content: space-around; max-width: 1200px; margin: 0 auto; text-align: left; gap: 40px;">
+            <div>
+                <h3 style="margin-bottom: 20px;">PET TASHKENT</h3>
+                <p>The best place for your pets.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" style="color: var(--text-color); text-decoration: none;">About Us</a>
+                <a href="#" style="color: var(--text-color); text-decoration: none;">Services</a>
+                <a href="#" style="color: var(--text-color); text-decoration: none;">Privacy Policy</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" style="color: var(--text-color); text-decoration: none;">Instagram</a>
+                <a href="#" style="color: var(--text-color); text-decoration: none;">Telegram</a>
+                <a href="#" style="color: var(--text-color); text-decoration: none;">Facebook</a>
+            </div>
+        </div>
+        <p data-i18n="footer" style="margin-top: 40px;">© 2025 PET TASHKENT. All rights reserved.</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/charts.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animations on scroll
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils.toArray("section").forEach(section => {
+            gsap.from(section.children, {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2
+            });
+        });
+
+        // Hero Anim
+        gsap.from(".hero h1", { duration: 1, y: 50, opacity: 0, delay: 0.2 });
+        gsap.from(".hero p", { duration: 1, y: 30, opacity: 0, delay: 0.4 });
+        gsap.from(".cta-buttons", { duration: 1, opacity: 0, delay: 0.6 });
+    </script>
+</body>
+
+</html>

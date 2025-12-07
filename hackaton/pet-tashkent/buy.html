@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET TASHKENT - Buy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">PET <span>TASHKENT</span></div>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="buy.html" data-i18n="buy">Buy/Sell</a>
+            <a href="rent.html" data-i18n="rent">Rent</a>
+            <a href="sitters.html" data-i18n="sitters">Sitters</a>
+            <a href="analytics.html" data-i18n="analytics">Analytics</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+        <div class="controls">
+            <select id="lang-select" class="lang-select">
+                <option value="en">🇬🇧 EN</option>
+                <option value="ru">🇷🇺 RU</option>
+                <option value="uz">🇺🇿 UZ</option>
+            </select>
+            <button id="theme-toggle" class="icon-btn">🌗</button>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+        <h1 style="text-align: center; margin-bottom: 30px;" data-i18n="buy_title">Buy or Sell a Pet</h1>
+
+        <div style="text-align: center; margin-bottom: 40px; display: flex; justify-content: center; gap: 10px;">
+            <select class="lang-select" style="min-width: 150px;">
+                <option data-i18n="filter_breed">Breed</option>
+                <option>Dog</option>
+                <option>Cat</option>
+            </select>
+            <select class="lang-select" style="min-width: 150px;">
+                <option data-i18n="filter_price">Price</option>
+                <option>Low to High</option>
+                <option>High to Low</option>
+            </select>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333;">
+                    Photo</div>
+                <h3>Alabai Puppy</h3>
+                <p>Age: 3 months</p>
+                <p>Price: $300</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333;">
+                    Photo</div>
+                <h3>Scottish Fold</h3>
+                <p>Age: 1 year</p>
+                <p>Price: $150</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+            <div class="card">
+                <div
+                    style="height: 200px; background: #ddd; border-radius: 10px; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; color: #333;">
+                    Photo</div>
+                <h3>Budgie</h3>
+                <p>Age: 6 months</p>
+                <p>Price: $20</p>
+                <button class="glow-btn" style="width: 100%; margin-top: 15px;">Details</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lang.js"></script>
+</body>
+
+</html>

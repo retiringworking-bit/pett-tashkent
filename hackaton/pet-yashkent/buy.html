@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PET TASHKENT - Buy/Sell</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo" data-i18n="title">PET TASHKENT</div>
+        <div class="nav-links">
+            <a href="index.html" data-i18n="home">Home</a>
+            <a href="buy.html" data-i18n="buy">Buy/Sell</a>
+            <a href="rent.html" data-i18n="rent">Rent</a>
+            <a href="sitters.html" data-i18n="sitters">Sitters</a>
+            <a href="lost.html" data-i18n="lost">Lost & Found</a>
+            <a href="analytics.html" data-i18n="analytics">Analytics</a>
+            <a href="contact.html" data-i18n="contact">Contact</a>
+        </div>
+        <div class="controls">
+            <select id="lang-select">
+                <option value="en">🇬🇧 EN</option>
+                <option value="ru">🇷🇺 RU</option>
+                <option value="uz">🇺🇿 UZ</option>
+            </select>
+            <button id="theme-toggle">🌗</button>
+        </div>
+    </nav>
+
+    <div class="main-content" style="padding-top: 100px;">
+        <h1 style="text-align: center; margin-bottom: 20px;" data-i18n="buy_page_title">Buy or Sell a Pet</h1>
+
+        <div class="filters" style="text-align: center; margin-bottom: 40px;">
+            <button class="glow-btn" data-i18n="filters">Filters</button>
+            <!-- Mock filters -->
+            <select style="padding: 10px; border-radius: 5px; margin-left: 10px;">
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Bird</option>
+            </select>
+        </div>
+
+        <div class="grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <h3>Golden Retriever</h3>
+                <p>Age: 2 years</p>
+                <p>Location: Tashkent, Chilanzar</p>
+                <p class="price">$200</p>
+                <button class="glow-btn" onclick="openModal('modal1')">View Details</button>
+            </div>
+            <!-- Card 2 -->
+            <div class="card">
+                <h3>Persian Cat</h3>
+                <p>Age: 1 year</p>
+                <p>Location: Tashkent, Mirzo Ulugbek</p>
+                <p class="price">$150</p>
+                <button class="glow-btn">View Details</button>
+            </div>
+            <!-- Card 3 -->
+            <div class="card">
+                <h3>Parrot</h3>
+                <p>Age: 6 months</p>
+                <p>Location: Tashkent, Yunusabad</p>
+                <p class="price">$50</p>
+                <button class="glow-btn">View Details</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('modal1')">&times;</span>
+            <h2>Golden Retriever</h2>
+            <p>A friendly and energetic dog looking for a new home. Fully vaccinated.</p>
+            <button class="glow-btn" style="margin-top: 20px;">Contact Seller</button>
+        </div>
+    </div>
+
+    <footer>
+        <p data-i18n="footer_text">© 2025 PET TASHKENT. All rights reserved.</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>
